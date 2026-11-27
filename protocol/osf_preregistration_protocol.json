@@ -1,0 +1,85 @@
+{
+  "protocol_version": "1.0.0",
+  "project_title": "Mean-Win-Rate Reversals, Condorcet Intransitivity, and Sharp Check-Anchored Partial-Identification Bounds in Multi-Environment Crop Trials",
+  "created_utc": "2026-11-26T20:05:00Z",
+  "authors": [
+    "Ezekiel Ahn (USDA-ARS Sustainable Perennial Crops Laboratory)",
+    "Insuck Baek (USDA-ARS Environmental Microbial and Food Safety Laboratory)",
+    "Moon S. Kim (USDA-ARS Environmental Microbial and Food Safety Laboratory)",
+    "Lyndel W. Meinhardt (USDA-ARS Sustainable Perennial Crops Laboratory)",
+    "Clint Magill (Texas A&M University)"
+  ],
+  "design_integrity": {
+    "pilot_studies_used_for_protocol_development": [
+      "agridat__shafii_rapeseed",
+      "agridat__crossa_wheat",
+      "agridat__adugna_sorghum"
+    ],
+    "held_out_external_studies_count": 50,
+    "held_out_external_outcome_peeked": false,
+    "catalog_file": "docs/MASTER_MET_CATALOG.csv",
+    "exclusion_log_file": "docs/EXCLUDED_STUDIES_LOG.csv"
+  },
+  "eligibility_and_data_rules": {
+    "inclusion_criteria": [
+      "Real empirical crop multi-environment yield trial (no simulated, fictitious, synthetic, or livestock studies)",
+      "Direct positive-scale harvested yield (grain, tuber, biomass, or dry-matter yield; genotype-centered or mean-zero residual tables excluded)",
+      "At least G >= 5 distinct genotypes/cultivars and E >= 5 distinct environments",
+      "Deduplicated across repositories (each underlying trial retained exactly once)"
+    ],
+    "experimental_unit_and_aggregation": {
+      "primary_cell_level": "Genotype x Environment cell mean across within-environment field replicates/blocks (no post-hoc outlier trimming)",
+      "replicate_level_sensitivity": "On all held-out studies with explicit plot replicates (r >= 2), run split-replicate half-sample concordance within environments to distinguish true GxE reversals/cycles from plot-level measurement noise"
+    }
+  },
+  "mathematical_definitions": {
+    "pairwise_win_rate": "W(A,B) = (1/|E_AB|) * sum_{e in E_AB} [1(Y_{A,e} > Y_{B,e}) + 0.5 * 1(Y_{A,e} == Y_{B,e})]",
+    "strict_win_rate": "W_strict(A,B) = (1/|E_AB|) * sum_{e in E_AB} 1(Y_{A,e} > Y_{B,e})",
+    "standardized_mean_advantage": "z_Delta = (mu_A - mu_B) / sigma_Delta, where sigma_Delta uses population denominator n = |E_AB| for exact empirical Cantelli validity",
+    "mean_win_rate_reversal": "Oriented pair with mu_A - mu_B > 1e-12 and W(A,B) < 0.5",
+    "theorem_1a_cantelli_floor": "W_strict(A,B) >= z_Delta^2 / (1 + z_Delta^2) for all mu_A > mu_B; reversal impossible when z_Delta >= 1",
+    "theorem_1b_tail_gain_ratio": "Under reversal, E[Delta | Delta > 0] / E[|Delta| | Delta < 0] > P(Delta < 0) / P(Delta > 0)",
+    "theorem_2_check_anchored_makarov": {
+      "disjoint_regime": "L_C = max(0, sup_t [F_{Y_B - h_C}(t) - F_{Y_A - h_C}(t)]), U_C = 1 - max(0, sup_t [F_{Y_A - h_C}(t) - F_{Y_B - h_C}(t-)]), where h_C is the leakage-free composite mean of common checks C excluding A and B",
+      "hybrid_partial_overlap_regime": "[pi_AB * w_AB + (1 - pi_AB) * L_C, pi_AB * w_AB + (1 - pi_AB) * U_C] strictly dominating Manski worst-case width (1 - pi_AB)"
+    },
+    "theorem_3_condorcet_acyclicity": {
+      "majority_adjacency": "A_ij = 1 iff W(i,j) > 0.5",
+      "exact_3cycle_count": "trace(A^3) / 3",
+      "rank1_single_crossing_law": "Any Rank-1 Finlay-Wilkinson reconstruction Y_hat = mu_g + b_g * t_e has exactly 0 Condorcet 3-cycles"
+    }
+  },
+  "prespecified_primary_hypotheses_on_50_held_out_studies": [
+    {
+      "id": "H1_universal_cantelli_and_tail_law",
+      "statement": "Across all held-out studies and all paired comparisons with mu_A > mu_B, Theorem 1(a) Cantelli floor and Theorem 1(b) tie-aware tail-gain inequality hold with exactly 0 violations, while Gaussian plug-in Phi(z_Delta) systematically overstates empirical win-rate on reversed pairs.",
+      "primary_test": "Exact violation count == 0; study-level Wilcoxon signed-rank test on Gaussian overstatement across studies exhibiting reversals (two-sided alpha = 0.01)"
+    },
+    {
+      "id": "H2_prevalence_of_mean_winrate_reversals",
+      "statement": "Mean-win-rate reversals occur in a majority of independent held-out multi-environment trials, and the Mean #1 (highest-mean) cultivar fails to be a strict Condorcet winner (losing head-to-head in >50% of environments to >=1 lower-mean cultivar) in a substantial non-trivial fraction of trials.",
+      "primary_test": "Study-level prevalence with Clopper-Pearson exact 95% CI across all balanced and high-overlap held-out studies; exact binomial test against H0: study prevalence <= 0.10 (alpha = 0.01)"
+    },
+    {
+      "id": "H3_check_anchored_makarov_coverage_and_certification",
+      "statement": "Under 50/50 disjoint environment masking across all balanced held-out METs (25 stratified random splits per study, fixed seed 20261126, up to 100 sampled pairs per split), Check-Anchored Makarov bounds achieve strictly higher empirical coverage of ground-truth win-rate than Raw (unanchored) Makarov bounds AND strictly higher certification accuracy when certifying majority superiority than a standard two-way Gaussian LMM/BLUP plug-in comparator.",
+      "primary_test": "Study-level paired Wilcoxon signed-rank test and exact sign test across balanced held-out METs (alpha = 0.01)"
+    },
+    {
+      "id": "H4_hybrid_bounds_on_natively_unbalanced_mets",
+      "statement": "Across natively unbalanced held-out METs with common-check connectivity, Hybrid Check-Anchored Makarov bounds strictly reduce interval width relative to Manski Level-0 worst-case bounds on every study while identifying pairs whose superiority cannot be model-free certified despite BLUP point rankings.",
+      "primary_test": "Study-level paired sign test / Wilcoxon test on mean interval width reduction vs Manski Level-0 (alpha = 0.01)"
+    },
+    {
+      "id": "H5_condorcet_cycles_and_rank1_acyclicity",
+      "statement": "Across all balanced held-out METs (and complete-check submatrices of unbalanced METs with G_complete >= 5), Rank-1 Finlay-Wilkinson reconstructions produce exactly 0 Condorcet 3-cycles in 100% of studies, whereas real empirical METs exhibit Condorcet 3-cycles whenever multidimensional GxE is present, with cycle prevalence negatively correlated with GxE PC1 variance share.",
+      "primary_test": "Exact count of Rank-1 cycles == 0; Spearman rank correlation between empirical Condorcet 3-cycle rate and GxE PC1 variance share across held-out studies (two-sided alpha = 0.05)"
+    }
+  ],
+  "fixed_random_seeds": {
+    "masking_validation_seed": 20261126,
+    "replicate_split_seed": 20261127,
+    "n_masking_splits_per_study": 25,
+    "max_pairs_per_split": 100
+  }
+}

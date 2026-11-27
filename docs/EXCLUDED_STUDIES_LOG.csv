@@ -1,0 +1,6 @@
+study,reason,title
+agridat::huehn.wheat,Rd red-flag: ['genotype-centered'],Multi-environment trial of wheat to illustrate stability statistics
+agridat::sharma.met,Rd red-flag: ['simulated'],Multi-environment trial
+agridat::vargas.wheat2.yield,"Rd red-flag: ['genotype-centered', 'mean zero']",Multi-environment trial of wheat with environmental covariates
+dryad::bf8rt6b (George_et_al_2019.csv),Exact duplicate of agridat::george.wheat (retained once under agridat__george_wheat),Quantifying genotype x environment effects in long-term common wheat yield trials
+zenodo:10.5281/zenodo.8248543,"Yield components only (TKW, Spike_number, Kernels_per_Spike) rather than direct harvested grain yield",Stage-specific genotype-by-environment interactions determine yield components in wheat

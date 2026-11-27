@@ -1,0 +1,15 @@
+{
+  "osf_registration_id": "b3m56",
+  "osf_url": "https://osf.io/b3m56",
+  "registration_type": "Open-Ended Registration",
+  "date_registered": "2026-11-26",
+  "contributor_osf_profile": "https://osf.io/user/hxp7e",
+  "protocol_file": "protocol/osf_preregistration_protocol.json",
+  "protocol_lf_sha256": "ebcc28827fba436c9863a4889af0f96db71218add8fc33f3e5e6cef1a48119b7",
+  "attached_files_on_osf": [
+    "osf_preregistration_protocol.json",
+    "MASTER_MET_CATALOG.csv"
+  ],
+  "foreknowledge_declaration": "Authors' limited observation of the data could not influence their analysis decisions.",
+  "note": "External validation on the 50 held-out studies was executed strictly after OSF registration b3m56 was submitted."
+}

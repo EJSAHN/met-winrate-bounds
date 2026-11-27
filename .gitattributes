@@ -1,0 +1,4 @@
+* text=auto
+protocol/*.json text eol=lf
+protocol/*.md text eol=lf
+*.py text eol=lf
